@@ -12,37 +12,41 @@ public class Ticket_booking {
             }    
             System.out.println("\n");
         }
-        Scanner get = new Scanner(System.in);
-        System.out.print("Want to book tickets:");
-        String choice = get.nextLine();
-        if(choice.equals("Yes"))
-        {
-            booking();
-        }
-        else
-        {
-            System.out.println("Thanks for your Visit.");
+        try (Scanner get = new Scanner(System.in)) {
+            System.out.print("Want to book tickets:");
+            String choice = get.nextLine();
+            if(choice.equals("Yes"))
+            {
+                booking();
+            }
+            else
+            {
+                System.out.println("Thanks for your Visit.");
+            }
         }
     }
     static void booking()
     {
-        Scanner get = new Scanner(System.in);
-        System.out.print("Select your row(1-9):");
-        int T_row=get.nextInt();
-        T_row-=1;
-        System.out.print("Select your seat(1-6):");
-        int T_col=get.nextInt();
-        T_col-=1;
-        if(Seats[T_row][T_col]=="Available")
-        {
-            Seats[T_row][T_col]=" booked  ";
-            System.out.println("Your Tickets booked.");
+        try (Scanner get = new Scanner(System.in)) {
+            System.out.print("Select your row(1-9):");
+            int T_row = get.nextInt();
+            T_row -= 1;
+            System.out.print("Select your seat(1-6):");
+            int T_col = get.nextInt();
+            T_col -= 1;
+
+            if (Seats[T_row][T_col].equals("Available"))
+            {
+                Seats[T_row][T_col] = " booked  ";
+                System.out.println("Your Tickets booked.");
+            }
+            else
+            {
+                System.out.println("Seat is not Available.");
+            }
+
+            View();
         }
-        else
-        {
-            System.out.println("Seat is not Available.");
-        }
-        View();
     }
     Ticket_booking()
     {
